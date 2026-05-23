@@ -1,0 +1,15 @@
+architecture: replication
+
+primary:
+  persistence:
+    enabled: true
+    size: 20Gi
+
+readReplicas:
+  replicaCount: 1
+
+metrics:
+  enabled: true
+
+tls:
+  enabled: true

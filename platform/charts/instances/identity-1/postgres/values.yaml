@@ -1,0 +1,9 @@
+auth:
+  database: keycloak
+
+primary:
+  persistence:
+    size: 20Gi
+
+readReplicas:
+  replicaCount: 1

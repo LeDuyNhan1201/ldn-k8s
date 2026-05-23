@@ -1,0 +1,15 @@
+architecture: replication
+
+auth:
+  enablePostgresUser: true
+
+metrics:
+  enabled: true
+
+primary:
+  service:
+    type: ClusterIP
+
+readReplicas:
+  service:
+    type: ClusterIP

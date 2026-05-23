@@ -1,0 +1,12 @@
+auth:
+  adminUser: admin
+
+proxy: edge
+
+ingress:
+  enabled: false
+
+httpRelativePath: /
+
+service:
+  type: ClusterIP

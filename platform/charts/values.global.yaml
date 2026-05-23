@@ -1,0 +1,23 @@
+defaults:
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
+
+    limits:
+      cpu: 500m
+      memory: 512Mi
+
+  affinity:
+    enabled: true
+
+  tolerations: []
+
+  persistence:
+    enabled: true
+
+  monitoring:
+    enabled: true
+
+  tls:
+    enabled: true

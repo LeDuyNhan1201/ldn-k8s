@@ -1,0 +1,10 @@
+global:
+  environment: dev
+
+  domain:
+    base: local.dev
+
+  tls:
+    issuer: selfsigned-cluster-issuer
+
+  storageClass: local-path

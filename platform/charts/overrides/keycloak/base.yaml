@@ -1,0 +1,15 @@
+production: true
+
+proxy: edge
+
+metrics:
+  enabled: true
+
+service:
+  type: ClusterIP
+
+postgresql:
+  enabled: false
+
+externalDatabase:
+  existingSecret: keycloak-db-secret
