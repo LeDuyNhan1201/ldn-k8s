@@ -1,10 +1,32 @@
 #!/usr/bin/env bash
 
-set -e
+set -euo pipefail
 
-helm dependency update ./platform/charts
+RELEASE_NAME="ldn-auth"
+
+NAMESPACE="platform-system"
+
+CHART_PATH="./platform/charts"
+
+ENV_PATH="./environments/dev/values.yaml"
+
+echo "========================================"
+echo " Installing Helm Release"
+echo "========================================"
 
 helm upgrade \
-  --install ldn-k8s-platform \
-  ./platform/charts \
-  -f environments/dev/values.yaml
+  --install "${RELEASE_NAME}" \
+  "${CHART_PATH}" \
+  --namespace "${NAMESPACE}" \
+  --create-namespace \
+  -f "${ENV_PATH}" \
+  --wait \
+  --timeout 15m
+
+echo ""
+echo "========================================"
+echo " Install Complete"
+echo "========================================"
+
+echo "Release: ${RELEASE_NAME}"
+echo "Namespace: ${NAMESPACE}"

@@ -1,29 +1,46 @@
 apiVersion: v2
 name: ldn-k8s-platform
 description: Multi-instance platform umbrella chart
+icon: https://raw.githubusercontent.com/kubernetes/kubernetes/master/logo/logo.png
 type: application
 
 version: 0.1.0
 appVersion: "1.0.0"
 
+keywords:
+  - keycloak
+  - postgresql
+  - gateway-api
+  - prometheus
+  - authentication
+  - observability
+
+annotations:
+  category: Infrastructure
+
+maintainers:
+  - name: ldn
+    
 dependencies:
-  - name: postgresql
-    version: "15.x.x"
-    repository: "https://charts.bitnami.com/bitnami"
+  # https://hub.docker.com/r/bitnamicharts/postgresql-ha/tags
+  - name: postgresql-ha
+    alias: postgresql
+    version: "~16.3.2"
+    repository: https://charts.bitnami.com/bitnami
 
+  # https://hub.docker.com/r/bitnamicharts/keycloak/tags
   - name: keycloak
-    version: "24.x.x"
-    repository: "https://charts.bitnami.com/bitnami"
+    version: "~25.2.0"
+    repository: https://charts.bitnami.com/bitnami
 
+  # https://github.com/prometheus-community/helm-charts/pkgs/container/charts%2Fkube-prometheus-stack/versions?filters%5Bversion_type%5D=tagged
   - name: kube-prometheus-stack
-    version: "69.x.x"
-    repository: "https://prometheus-community.github.io/helm-charts"
-
-  - name: kube-state-metrics
-    version: "6.x.x"
-    repository: "https://prometheus-community.github.io/helm-charts"
-
+    alias: kube-prometheus
+    version: "~85.3.0"
+    repository: https://prometheus-community.github.io/helm-charts
+  
+  # https://hub.docker.com/r/envoyproxy/gateway-helm/tags
   - name: gateway-helm
     alias: envoy-gateway
-    version: "1.x.x"
-    repository: "oci://docker.io/envoyproxy"
+    version: "~1.8.0"
+    repository: oci://docker.io/envoyproxy
