@@ -1,3 +1,25 @@
+production: true
+ingress:
+  enabled: false
+networkPolicy:
+  enabled: false
+  
+service:
+  type: ClusterIP
+  http:
+    enabled: true
+  ports:
+    http: 80
+    https: 443
+  
+resources:
+  requests:
+    cpu: 250m
+    memory: 768Mi
+  limits:
+    cpu: 1500m
+    memory: 2Gi
+  
 image:
   registry: quay.io
   repository: keycloak/keycloak
@@ -9,35 +31,17 @@ image:
 
 auth:
   adminUser: admin
-  existingSecret: keycloak-admin-secret
+  existingSecret: keycloak-admin-secret 
   passwordSecretKey: admin-password
 
   annotations:
     reloader.stakater.com/match: "true"
 
-production: true
-ingress:
-  enabled: false
-
 proxyHeaders: xforwarded
 hostnameStrict: true
 httpRelativePath: /auth
 
-cache:
-  enabled: true
-  stack: kubernetes
-  useHeadlessServiceWithAppVersion: false
-  javaOptsAppendExtra: >-
-    -Djgroups.dns.query=keycloak-headless
-  
-
 proxy: edge
-
-metrics:
-  enabled: true
-
-service:
-  type: ClusterIP
 
 postgresql:
   enabled: false

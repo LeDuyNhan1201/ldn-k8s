@@ -1,0 +1,49 @@
+# HA, clustering, and rollout settings.
+replicaCount: 3
+
+updateStrategy:
+  type: RollingUpdate
+minReadySeconds: 20
+terminationGracePeriodSeconds: 120
+revisionHistoryLimitCount: 10
+
+# StatefulSet serial lifecycle is safer for clustered nodes.
+podManagementPolicy: OrderedReady
+podAntiAffinityPreset: soft
+
+# Spread replicas across zones/nodes when available.
+topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: topology.kubernetes.io/zone
+    whenUnsatisfiable: ScheduleAnyway
+    labelSelector:
+      matchLabels:
+        app.kubernetes.io/component: keycloak
+        app.kubernetes.io/part-of: keycloak
+  - maxSkew: 1
+    topologyKey: kubernetes.io/hostname
+    whenUnsatisfiable: ScheduleAnyway
+    labelSelector:
+      matchLabels:
+        app.kubernetes.io/component: keycloak
+        app.kubernetes.io/part-of: keycloak
+
+# Distributed cache and JGroups-based cluster discovery.
+cache:
+  enabled: true
+  stack: kubernetes
+  useHeadlessServiceWithAppVersion: false
+  javaOptsAppendExtra: >-
+    -Djgroups.dns.query=keycloak-headless
+
+pdb:
+  create: true
+  minAvailable: 2
+
+autoscaling:
+  hpa:
+    enabled: true
+    minReplicas: 3
+    maxReplicas: 10
+    targetCPU: 70
+    targetMemory: 80

@@ -1,0 +1,12 @@
+# PostgreSQL comes from the dedicated database layer.
+postgresql:
+  enabled: false
+
+externalDatabase:
+  host: '{{ .Release.Name }}-postgresql-postgresql-ha-pgpool.{{ include "common.names.namespace" . }}.svc.cluster.local'
+  port: 5432
+  database: keycloak
+  schema: public
+  existingSecret: keycloak-db-secret
+  existingSecretUserKey: db-user
+  existingSecretPasswordKey: db-password

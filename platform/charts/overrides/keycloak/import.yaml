@@ -1,0 +1,66 @@
+# Startup realm import.
+extraStartupArgs: --import-realm
+
+# Mounted assets are optional; pods still start if these resources are absent.
+extraVolumes:
+  - name: keycloak-realms
+    configMap:
+      name: keycloak-realms
+      optional: true
+  - name: keycloak-themes
+    configMap:
+      name: keycloak-themes
+      optional: true
+  - name: keycloak-providers
+    secret:
+      secretName: keycloak-providers
+      optional: true
+
+# Copy mounted assets into writable runtime directories prepared by Bitnami init containers.
+initContainers:
+  - name: sync-keycloak-assets
+    image: "{{ template \"keycloak.image\" . }}"
+    imagePullPolicy: "{{ .Values.image.pullPolicy }}"
+    command:
+      - /bin/bash
+    args:
+      - -ec
+      - |
+        set -euo pipefail
+
+        mkdir -p /emptydir/app-data-dir/import
+
+        if [ -d /assets/realms ] && [ "$(ls -A /assets/realms 2>/dev/null)" ]; then
+          cp -R /assets/realms/. /emptydir/app-data-dir/import/
+        fi
+
+        if [ -d /assets/themes ] && [ "$(ls -A /assets/themes 2>/dev/null)" ]; then
+          cp -R /assets/themes/. /emptydir/app-themes-dir/
+        fi
+
+        if [ -d /assets/providers ] && [ "$(ls -A /assets/providers 2>/dev/null)" ]; then
+          cp -R /assets/providers/. /emptydir/app-providers-dir/
+        fi
+    securityContext:
+      runAsUser: 1001
+      runAsGroup: 1001
+      runAsNonRoot: true
+      readOnlyRootFilesystem: true
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+          - ALL
+      seccompProfile:
+        type: RuntimeDefault
+    volumeMounts:
+      - name: empty-dir
+        mountPath: /emptydir
+      - name: keycloak-realms
+        mountPath: /assets/realms
+        readOnly: true
+      - name: keycloak-themes
+        mountPath: /assets/themes
+        readOnly: true
+      - name: keycloak-providers
+        mountPath: /assets/providers
+        readOnly: true

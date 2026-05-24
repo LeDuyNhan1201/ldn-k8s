@@ -1,0 +1,17 @@
+metrics:
+  enabled: true
+  # Use custom PodMonitor from umbrella templates.
+  prometheusRule:
+    enabled: false
+  serviceMonitor:
+    enabled: false
+    service:
+      ports:
+        metrics: 9000
+
+keycloakTemplates:
+  enabled: true
+  podMonitor:
+    enabled: true
+  networkPolicy:
+    enabled: true
