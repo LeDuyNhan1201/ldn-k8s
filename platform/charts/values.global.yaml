@@ -1,3 +1,33 @@
+# --------- Global parameters ---------
+global:
+  imageRegistry: ""
+  imagePullSecrets: []
+  defaultStorageClass: longhorn
+
+  # Override in environments/<environment>/values.yaml
+  security:
+    allowInsecureImages: false
+
+  # Override in environments/openshift/values.yaml
+  compatibility:
+    openshift:
+      adaptSecurityContext: auto
+    omitEmptySeLinuxOptions: false
+
+# --------- Common parameters ---------
+commonLabels:
+  platform: ldn-k8s
+  managed-by: helm
+  environment: dev
+commonAnnotations: {}
+usePasswordFiles: true
+
+# Override in environments/<environment>/values.yaml
+clusterDomain: cluster.local
+useHelmHooks: true
+diagnosticMode:
+  enabled: false
+
 defaults:
   resources:
     requests:
