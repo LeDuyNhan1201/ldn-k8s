@@ -1,4 +1,35 @@
+image:
+  registry: quay.io
+  repository: keycloak/keycloak
+  tag: 26.5.4
+
+  # Override in environments/<environment>/values.yaml
+  pullPolicy: Always # IfNotPresent for prod
+  debug: true
+
+auth:
+  adminUser: admin
+  existingSecret: keycloak-admin-secret
+  passwordSecretKey: admin-password
+
+  annotations:
+    reloader.stakater.com/match: "true"
+
 production: true
+ingress:
+  enabled: false
+
+proxyHeaders: xforwarded
+hostnameStrict: true
+httpRelativePath: /auth
+
+cache:
+  enabled: true
+  stack: kubernetes
+  useHeadlessServiceWithAppVersion: false
+  javaOptsAppendExtra: >-
+    -Djgroups.dns.query=keycloak-headless
+  
 
 proxy: edge
 

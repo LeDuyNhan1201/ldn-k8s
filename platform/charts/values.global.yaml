@@ -1,7 +1,5 @@
 # --------- Global parameters ---------
 global:
-  imageRegistry: ""
-  imagePullSecrets: []
   defaultStorageClass: longhorn
 
   # Override in environments/<environment>/values.yaml
